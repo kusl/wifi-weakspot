@@ -995,4 +995,23 @@ branch 'main' set up to track 'mine/main'.
 real	0m2.389s
 user	0m0.262s
 sys	0m0.181s
+kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh 
+Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1777014 bytes, ~444253 tokens
+  git-tracked files in tree: 355
+  exported text files: 324, content files (tree only): 0, path only: 26
+  largest exported:
+       42945  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/AnalyzeScreen.kt
+       35865  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/ChannelGraph.kt
+       32986  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyScreen.kt
+       28000  app/src/main/java/com/github/kusl/wifiweakspot/feature/history/HistoryScreen.kt
+       23902  app/src/main/java/com/github/kusl/wifiweakspot/feature/linktest/LinkTestScreen.kt
+       22790  app/src/main/java/com/github/kusl/wifiweakspot/feature/walk/WalkScreen.kt
+       22020  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyViewModel.kt
+       21451  app/src/main/java/com/github/kusl/wifiweakspot/core/database/SqliteWifiWeakspotDao.kt
+       20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
+       19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
+
+real	0m1.643s
+user	0m0.749s
+sys	0m0.946s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ 
