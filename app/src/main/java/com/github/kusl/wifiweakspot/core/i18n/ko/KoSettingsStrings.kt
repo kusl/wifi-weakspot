@@ -101,6 +101,6 @@ object KoSettingsStrings : SettingsStrings {
     override val logFilterWarnings = "경고"
     override val logFilterErrors = "오류"
     override val reportProblem = "문제 신고"
-    override fun logCount(shown: Int, total: Int) = "$total줄 중 $shown줄 표시"
-    override fun basedOn(author: String) = "$author의 WiFi Weakspot 기반"
+    override fun logCount(shown: Int, total: Int) = "${total}줄 중 ${shown}줄 표시"
+    override fun basedOn(author: String) = "${author}의 WiFi Weakspot 기반"
 }
