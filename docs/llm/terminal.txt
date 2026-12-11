@@ -126,16 +126,54 @@ Configuration cache entry reused.
 real    1m6.271s
 user    0m1.217s
 sys     0m0.254s
+kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh; time ./gradlew testDebugUnitTest assembleRelease --rerun-tasks; time ./gradlew :wrapper --gradle-version=9.9.4 && ./gradlew :wrapper
+Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1782268 bytes, ~445567 tokens
+  git-tracked files in tree: 359
+  exported text files: 326, content files (tree only): 0, path only: 26
+  largest exported:
+       42945  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/AnalyzeScreen.kt
+       35865  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/ChannelGraph.kt
+       32986  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyScreen.kt
+       28000  app/src/main/java/com/github/kusl/wifiweakspot/feature/history/HistoryScreen.kt
+       23902  app/src/main/java/com/github/kusl/wifiweakspot/feature/linktest/LinkTestScreen.kt
+       22790  app/src/main/java/com/github/kusl/wifiweakspot/feature/walk/WalkScreen.kt
+       22020  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyViewModel.kt
+       21451  app/src/main/java/com/github/kusl/wifiweakspot/core/database/SqliteWifiWeakspotDao.kt
+       20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
+       19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
+
+real	0m1.731s
+user	0m0.720s
+sys	0m1.019s
+Reusing configuration cache.
+│███████
+BUILD SUCCESSFUL in 1m 14s
+84 actionable tasks: 84 executed
+Configuration cache entry reused.
+
+real    1m14.935s
+user    0m1.310s
+sys     0m0.363s
+Calculating task graph as no cached configuration is available for tasks: :wrapper --gradle-version=9.9.4
+> Task :wrapper FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':wrapper' (registered by plugin 'org.gradle.wrapper').
+> gradle-wrapper.properties contains distributionSha256Sum property, but the wrapper configuration does not have one. Specify one in the wrapper task configuration or with the --gradle-distribution-sha256-sum task option. You can find checksums for all Gradle releases at https://gradle.org/release-checksums
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+real    0m1.683s
+user    0m1.429s
+sys	0m0.245s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ 
-
-
-
-
-
-
-
-
-
-
-
-
