@@ -1,0 +1,104 @@
+package com.github.kusl.wifiweakspot.core.i18n.ru
+
+import com.github.kusl.wifiweakspot.core.i18n.DomainStrings
+import com.github.kusl.wifiweakspot.core.lan.DeviceKind
+
+object RuDomainStrings : DomainStrings {
+
+    override val signalDisplayBars = "Полоски"
+    override val qualityExcellentLabel = "Отличный"
+    override val qualityExcellentHeadline = "Отличный сигнал"
+    override val qualityExcellentExplanation = "Сильный сигнал от роутера. Сам по себе уровень сигнала не определяет скорость интернета."
+    override val qualityGoodLabel = "Хороший"
+    override val qualityGoodHeadline = "Хороший сигнал"
+    override val qualityGoodExplanation = "Хороший уровень сигнала от роутера."
+
+    override val qualityFairLabel = "Средний"
+    override val qualityFairHeadline = "Средний сигнал"
+    override val qualityFairExplanation = "Сигнал пригоден для работы, но более чувствителен к помехам."
+    override val qualityWeakLabel = "Слабый"
+    override val qualityWeakHeadline = "Слабый сигнал"
+    override val qualityWeakExplanation = "Слабый сигнал. Сравните это место с местом, расположенным ближе к маршрутизатору."
+    override val qualityDeadZoneLabel = "Нет сигнала"
+    override val qualityDeadZoneExplanation = "Очень слабый сигнал достигает этой точки."
+
+    override val deviceKindRouter = "Роутер"
+    override val deviceKindThisDevice = "Это устройство"
+    override val deviceKindPhone = "Телефон или планшет"
+    override val deviceKindComputer = "Компьютер"
+    override val deviceKindTv = "ТВ или стример"
+    override val deviceKindSpeaker = "Колонка"
+    override val deviceKindPrinter = "Принтер"
+    override val deviceKindConsole = "Игровая консоль"
+    override val deviceKindCamera = "Камера"
+    override val deviceKindSmartHome = "Устройство умного дома"
+    override val deviceKindUnknown = "Устройство"
+    override val unnamedDevice = "Безымянное устройство"
+
+    override fun makerDevice(maker: String, kind: DeviceKind): String = "${kindLabel(kind)} ${maker}"
+
+    private fun kindLabel(kind: DeviceKind): String = when (kind) {
+        DeviceKind.Router -> deviceKindRouter
+        DeviceKind.ThisPhone -> deviceKindThisDevice
+        DeviceKind.Phone -> deviceKindPhone
+        DeviceKind.Computer -> deviceKindComputer
+        DeviceKind.Tv -> deviceKindTv
+        DeviceKind.Speaker -> deviceKindSpeaker
+        DeviceKind.Printer -> deviceKindPrinter
+        DeviceKind.Console -> deviceKindConsole
+        DeviceKind.Camera -> deviceKindCamera
+        DeviceKind.SmartHome -> deviceKindSmartHome
+        DeviceKind.Unknown -> deviceKindUnknown
+    }
+
+    override val verdictGreatHeadline = "Маршрутизатор отвечает быстро"
+    override val verdictGreatExplanation = "Ответы были быстрыми и постоянными."
+    override val verdictGoodHeadline = "Ответ маршрутизатора можно использовать."
+    override val verdictGoodExplanation = "Некоторые ответы были немного медленными или неровными."
+    override val verdictSlowHeadline = "Ответы маршрутизатора задерживаются."
+    override val verdictSlowExplanation = "Ответы были медленными или неравномерными. Попробуйте еще раз возле роутера для сравнения."
+    override val verdictUnreliableHeadline = "Проверка маршрутизатора безрезультатна"
+    override val verdictUnreliableExplanation = "Многие ответы пропали. Некоторые маршрутизаторы игнорируют эти проверки, поэтому попробуйте еще раз, прежде чем что-либо менять."
+
+    override val roomSuggestions = listOf("Гостиная", "Кухня", "Спальня", "Кабинет", "Детская", "Ванная", "Столовая", "Коридор", "Гараж", "Подвал", "Балкон", "Сад")
+
+    override val coverageNoRooms = "Пока нет измерений в комнатах"
+
+    override fun coverageWeakInRoom(room: String) = "Слабый Wi-Fi: ${room}"
+
+    override fun coverageWeakInRooms(count: Int) = "Комнат со слабым Wi-Fi: ${count}"
+
+    override fun coverageRoomsCheckedNoneWeak(count: Int) = "${plural(count, "Проверена", "Проверены", "Проверено")} ${count} ${plural(count, "комната", "комнаты", "комнат")}, слабый сигнал не обнаружен"
+
+    override fun tipHighBandWeak(room: String, band: String) = "Для ${room} устройство использовало диапазон ${band}, сигнал которого хуже проходит сквозь стены. Если роутер позволяет разделить диапазоны, сеть 2,4 GHz здесь может быть стабильнее."
+
+    override fun tipSignalDrop(dropDb: Int, bestRoom: String, worstRoom: String) = "Между ${bestRoom} и ${worstRoom} сигнал ослабевает на ${dropDb} dB. Попробуйте разместить роутер ближе к центру помещения и повыше, затем повторите измерения в тех же местах."
+
+    override fun tipMultipleAccessPoints(count: Int) = "В этих комнатах устройство использовало ${count} ${plural(count, "точку доступа", "точки доступа", "точек доступа")}. Это могут быть разные диапазоны или точки доступа. Само по себе это не подтверждает надёжность роуминга."
+
+    override val tipRouterPlacement = "Разместите роутер в помещении, повыше и без препятствий вокруг, вдали от микроволновых печей, зеркал и аквариумов."
+
+    override val spotFirstReading = "Первое измерение · повторите после изменений"
+
+    override val spotDifferentNetwork = "Другая сеть или место · начните новое сравнение"
+
+    override fun spotComparison(deltaDb: Int, accessPointChanged: Boolean, bandChanged: Boolean): String {
+        val signal = when {
+            deltaDb >= 4 -> "Сигнал ${deltaDb} дБ сильнее"
+            deltaDb <= -4 -> "Сигнал ${-deltaDb} дБ слабее"
+            else -> "Сигнал примерно такой же"
+        }
+        val changed = buildList {
+            if (accessPointChanged) add("точка доступа изменена")
+            if (bandChanged) add("диапазон изменён")
+        }
+        return signal + if (changed.isEmpty()) " с момента последней проверки" else " · ${changed.joinToString("; ")}"
+    }
+
+    override val exportFileChooserTitle = "Экспортировать файл"
+
+    override val lanVpnUnavailable = "Обнаружение устройств через это VPN-соединение недоступно. Проверьте, разрешает ли ваша VPN доступ к локальной сети, или повторите попытку, когда она отключена."
+    override val lanConnectFirst = "Подключитесь к Wi-Fi или Ethernet перед сканированием локальных устройств."
+    override val lanNotConnected = "Не подключено"
+
+}

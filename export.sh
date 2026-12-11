@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly PROJECT="mesh-notes"
+readonly PROJECT="wifi-weakspot"
 readonly CONTENT_PREFIX="content/"
 readonly SKIP_GLOBS=("docs/*")
 FULL=0

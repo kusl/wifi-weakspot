@@ -1,4 +1,4 @@
-# mesh-notes export 2026-12-11T13:33:34Z
+# mesh-notes export 2026-12-11T14:07:16Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -537,7 +537,13 @@ design/
 docs/
   DEVELOPMENT.md
   app-icon.png
+  llm/
+    claude/
+      1.md
+    dump.txt
+    terminal.txt
   localization.md
+export.sh
 fastlane/
   .gitignore
   Fastfile
@@ -563,6 +569,7 @@ plans/
   007-clear-history.md
   008-favourites-lead-networks.md
   README.md
+scratch.sh
 scripts/
   android_smoke.py
   capture_desktop_screenshots.cjs
@@ -43077,6 +43084,15 @@ Raised by the audit and rejected on checking the code:
 - Two leads were noticed and not verified: 5 GHz channels 169-177 may not be
   drawn on the channel chart, and the full-screen history chart may stay
   frozen after switching band.
+
+==> scratch.sh <==
+cd ~/src/kotlin/wifi-weakspot
+mkdir -p app/src/main/res
+for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do git mv androidApp/src/main/res/mipmap-$d app/src/main/res/; done
+git rm -r -q -- . ':(exclude)docs/llm' ':(exclude)app/src/main/res' ':(exclude)gradlew' ':(exclude)gradlew.bat' ':(exclude)gradle/wrapper/gradle-wrapper.jar'
+unzip -o ~/Downloads/wifi-weakspot-rewrite.zip
+git add -A && git commit -m "Rewrite as com.github.kusl.wifiweakspot for Obtainium"
+git push -u mine main
 
 ==> scripts/android_smoke.py <==
 #!/usr/bin/env python3

@@ -1,0 +1,375 @@
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+
+package com.github.kusl.wifiweakspot.feature.overview
+
+import com.github.kusl.wifiweakspot.di.inject
+import com.github.kusl.wifiweakspot.di.appViewModel
+import com.github.kusl.wifiweakspot.core.i18n.strings
+import com.github.kusl.wifiweakspot.feature.history.quality
+import com.github.kusl.wifiweakspot.core.util.fixed
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.TravelExplore
+import androidx.compose.material.icons.rounded.WifiFind
+import androidx.compose.material.icons.rounded.WifiOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.github.kusl.wifiweakspot.core.datastore.SettingsRepository
+import com.github.kusl.wifiweakspot.core.designsystem.WifiWeakspotShapes
+import com.github.kusl.wifiweakspot.core.designsystem.component.ShapeIcon
+import com.github.kusl.wifiweakspot.core.designsystem.component.SignalMorphBlob
+import com.github.kusl.wifiweakspot.core.designsystem.rememberWifiWeakspotHapticFeedback
+import com.github.kusl.wifiweakspot.core.designsystem.signalColors
+import com.github.kusl.wifiweakspot.core.model.NetworkStatus
+import com.github.kusl.wifiweakspot.core.permissions.PermissionGate
+import com.github.kusl.wifiweakspot.core.wifi.SignalQuality
+import com.github.kusl.wifiweakspot.core.wifi.rememberRadioState
+import kotlinx.coroutines.launch
+
+@Composable
+fun OverviewScreen(
+    modifier: Modifier = Modifier,
+    onNavigateToRooms: () -> Unit = {},
+    onNavigateToWifi: () -> Unit = {},
+    onNavigateToLan: () -> Unit = {},
+    onNavigateToSpeedTest: () -> Unit = {},
+    onNavigateToHistory: () -> Unit = {},
+    onNavigateToDiagnose: () -> Unit = {},
+    onNavigateToScanSetup: () -> Unit = {},
+    onRequestScanPermission: () -> Unit = {},
+    viewModel: OverviewViewModel = appViewModel()
+) {
+    val status by viewModel.networkStatus.collectAsStateWithLifecycle()
+    val latestSpeed by viewModel.latestSpeedTest.collectAsStateWithLifecycle()
+    val knownDevices by viewModel.knownDevices.collectAsStateWithLifecycle()
+    val savedTests by viewModel.savedTests.collectAsStateWithLifecycle()
+    val nearby by viewModel.nearby.collectAsStateWithLifecycle()
+    val permissionGate: PermissionGate = inject()
+    val permissions by permissionGate.state.collectAsStateWithLifecycle()
+    val settings: SettingsRepository = inject()
+    val radios = rememberRadioState()
+    val haptics = rememberWifiWeakspotHapticFeedback()
+    val scope = rememberCoroutineScope()
+    val platform: com.github.kusl.wifiweakspot.core.platform.PlatformActions = inject()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    var showConnectionDetail by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val common = strings.common
+    val s = strings.analyze
+
+    Scaffold(
+        modifier = modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            MediumFlexibleTopAppBar(
+                title = { Text("WiFi\u00A0Weakspot") },
+                scrollBehavior = scrollBehavior
+            )
+        }
+    ) { padding ->
+        com.github.kusl.wifiweakspot.core.designsystem.AdaptiveColumns(
+            contentPadding = PaddingValues(
+                start = 16.dp, end = 16.dp,
+                top = padding.calculateTopPadding() + 8.dp,
+                bottom = padding.calculateBottomPadding() + 32.dp
+            ),
+            primary = {
+            item(key = "hero") {
+                ConnectionHero(
+                    status = status,
+                    wifiEnabled = radios.wifiEnabled,
+                    onOpenWifiSettings = {
+                        platform.openWifiSettings()
+                    },
+                    onClick = { haptics.click(); showConnectionDetail = true }
+                )
+            }
+            // Fresh, live information first; the rooms check is an invitation underneath.
+            item(key = "rooms") {
+                FindWeakSpotsCard(onClick = { haptics.click(); onNavigateToRooms() })
+            }
+
+            val needsPermission = !permissions.canScanWifi
+            val needsLocation = permissions.canScanWifi && !radios.locationEnabled
+            if (needsPermission || needsLocation) {
+                item(key = "setup") {
+                    SetupCard(
+                        icon = if (needsPermission) Icons.Rounded.WifiFind else Icons.Rounded.LocationOn,
+                        title = if (needsPermission) common.permissionScreenTitle else s.turnOnLocation,
+                        body = if (needsPermission) s.scanPermissionBody else s.locationOffBody,
+                        action = if (needsPermission) common.permissionAllowAccess else s.turnOnLocation,
+                        onAction = {
+                            haptics.click()
+                            if (needsPermission) onRequestScanPermission()
+                            else platform.openLocationSettings()
+                        }
+                    )
+                }
+            }
+
+            item(key = "nearby") {
+                NearbySummaryCard(
+                    networks = nearby,
+                    connectedBssid = status.bssid.takeIf { status.isConnected },
+                    connectedFrequency = if (status.isConnected) status.frequency else 0,
+                    onClick = { haptics.click(); onNavigateToWifi() }
+                )
+            }
+
+            },
+            secondary = {
+
+            item(key = "toolsHeader") {
+                Text(
+                    common.tools,
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(start = 4.dp, top = 12.dp).semantics { heading() }
+                )
+            }
+
+            item(key = "tiles") {
+                val scheme = MaterialTheme.colorScheme
+                // The gauge remembers last time: the needle swings right for a quick router, and
+                // the tile takes the colour of that result.
+                val routerGauge = latestSpeed?.takeIf { it.pingMs.isFinite() && it.pingMs >= 0f }?.let { test ->
+                    val verdict = com.github.kusl.wifiweakspot.core.router.linkVerdict(
+                        com.github.kusl.wifiweakspot.core.router.RouterLatency(test.pingMs, test.jitterMs.takeIf { it.isFinite() && it >= 0f } ?: 0f, test.lossPercent ?: 0f, 1)
+                    )
+                    // 2 ms or less pins the needle right; 80 ms or more rests it left, on a log scale.
+                    val fraction = 1f - (kotlin.math.ln(test.pingMs.coerceIn(2f, 80f) / 2f) / kotlin.math.ln(40f))
+                    RouterGauge(com.github.kusl.wifiweakspot.core.designsystem.component.RouterGaugeIcon.of(fraction), com.github.kusl.wifiweakspot.core.designsystem.signalColors(verdict.quality))
+                }
+                QuickTileGrid(
+                    listOf(
+                        QuickTileSpec(
+                            common.routerCheck,
+                            latestSpeed?.pingMs?.takeIf { it.isFinite() && it >= 0f }?.let { s.routerCheckLastTime(it.fixed(1)) }
+                                ?: common.responseTime,
+                            routerGauge?.icon ?: Icons.Rounded.Speed, MaterialShapes.Sunny,
+                            routerGauge?.colors?.container ?: scheme.primaryContainer, routerGauge?.colors?.onContainer ?: scheme.onPrimaryContainer, onNavigateToSpeedTest
+                        ),
+                        QuickTileSpec(common.devices, knownDevices?.let { s.devicesFoundLastScan(it) } ?: s.devicesSubtitle, Icons.Rounded.Devices, MaterialShapes.Clover8Leaf, scheme.tertiaryContainer, scheme.onTertiaryContainer, onNavigateToLan),
+                        QuickTileSpec(common.testWebsite, s.testWebsiteSubtitle, com.github.kusl.wifiweakspot.core.designsystem.component.SiteCheckIcon.Filled, MaterialShapes.Cookie6Sided, scheme.secondaryContainer, scheme.onSecondaryContainer, onNavigateToDiagnose),
+                        QuickTileSpec(common.historyTitle, s.savedChecks(savedTests), Icons.Rounded.History, MaterialShapes.Puffy, scheme.surfaceContainerHighest, scheme.onSurface, onNavigateToHistory)
+                    )
+                )
+            }
+
+            if (status.isConnected && !status.internetValidated) {
+                item(key = "advice") {
+                    val advice = connectionAdvice(status, strings)
+                    Card(
+                        shape = WifiWeakspotShapes.large,
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                    ) {
+                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(advice.title, style = MaterialTheme.typography.titleMedium)
+                            Text(advice.explanation, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
+            }
+            }
+        )
+    }
+
+    if (showConnectionDetail && status.hasSignalMeasurement) {
+        val currentStrings = strings
+        val network = connectionDetails(status, nearby, com.github.kusl.wifiweakspot.core.util.nowMillis())
+        val favorites by settings.favoriteBssids.collectAsStateWithLifecycle(initialValue = emptySet())
+        androidx.compose.material3.ModalBottomSheet(
+            onDismissRequest = { showConnectionDetail = false },
+            sheetState = androidx.compose.material3.rememberBottomSheetState(initialValue = androidx.compose.material3.SheetValue.Hidden, enabledValues = setOf(androidx.compose.material3.SheetValue.Hidden, androidx.compose.material3.SheetValue.Expanded))
+        ) {
+            com.github.kusl.wifiweakspot.feature.analyze.WifiDetailScreen(
+                network = network,
+                linkRateMbps = status.linkSpeed,
+                onBack = { showConnectionDetail = false },
+                isFavorite = network.bssid in favorites,
+                onToggleFavorite = { scope.launch { settings.toggleFavorite(network.bssid) } },
+                onShare = {
+                    platform.share(
+                        "${network.ssid}\n" + s.shareNetworkLine(network.rssi, com.github.kusl.wifiweakspot.core.wifi.frequencyToChannel(network.frequency), com.github.kusl.wifiweakspot.core.wifi.bandLabel(network.frequency, currentStrings)),
+                        common.share
+                    )
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun ConnectionHero(status: NetworkStatus, wifiEnabled: Boolean, onOpenWifiSettings: () -> Unit, onClick: () -> Unit) {
+    val quality = if (status.hasSignalMeasurement) SignalQuality.of(status.rssi) else null
+    val scheme = MaterialTheme.colorScheme
+    val common = strings.common
+    val s = strings.analyze
+    // Tapping the live card opens everything about this connection, like any network in the list.
+    Card(
+        onClick = onClick,
+        enabled = quality != null,
+        shape = WifiWeakspotShapes.extraExtraLarge,
+        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerLow, disabledContainerColor = scheme.surfaceContainerLow, disabledContentColor = scheme.onSurface)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(24.dp)) {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val badgeSize = if (maxWidth < 300.dp) 88.dp else 116.dp
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // The same Wi-Fi symbol and quality colors as the network and room lists.
+                    if (quality != null) {
+                        com.github.kusl.wifiweakspot.core.designsystem.component.WifiBadge(status.rssi, size = badgeSize)
+                    } else {
+                        SignalMorphBlob(quality = null, color = scheme.surfaceContainerHighest, size = badgeSize, spinning = false) {
+                            Icon(Icons.Rounded.WifiOff, null, Modifier.size(40.dp), tint = scheme.onSurfaceVariant)
+                        }
+                    }
+                    Spacer(Modifier.width(20.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            when {
+                                quality != null -> quality.headline(strings)
+                                status.isConnected -> common.signalUnavailable
+                                !wifiEnabled -> s.wifiOffTitle
+                                else -> s.notOnWifi
+                            },
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 2,
+                            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = MaterialTheme.typography.headlineSmall.fontSize)
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            if (status.isConnected) status.ssid.ifBlank { strings.survey.connectedWifi } else strings.survey.connectToCheck,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = scheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (status.isConnected) {
+                            Spacer(Modifier.height(8.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Surface(
+                                    shape = CircleShape,
+                                    color = if (status.internetValidated) signalColors(SignalQuality.Excellent).accent else scheme.error,
+                                    modifier = Modifier.size(8.dp)
+                                ) {}
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    if (status.internetValidated) s.online else s.internetNotConfirmed,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (!status.isConnected) {
+                Spacer(Modifier.height(16.dp))
+                FilledTonalButton(onClick = onOpenWifiSettings, shapes = ButtonDefaults.shapes()) {
+                    Text(if (wifiEnabled) s.chooseNetwork else s.turnOnWifi)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SetupCard(
+    icon: ImageVector,
+    title: String,
+    body: String,
+    action: String,
+    onAction: () -> Unit,
+    onDismiss: (() -> Unit)? = null
+) {
+    val scheme = MaterialTheme.colorScheme
+    Card(
+        shape = WifiWeakspotShapes.large,
+        colors = CardDefaults.cardColors(containerColor = scheme.secondaryContainer, contentColor = scheme.onSecondaryContainer)
+    ) {
+        Row(Modifier.fillMaxWidth().padding(start = 20.dp, top = 20.dp, bottom = 20.dp, end = 8.dp)) {
+            ShapeIcon(icon, MaterialShapes.Cookie9Sided, scheme.secondary, scheme.onSecondary, size = 44.dp)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(body, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = onAction, shapes = ButtonDefaults.shapes()) { Text(action) }
+            }
+            if (onDismiss != null) {
+                IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, strings.analyze.dismiss) }
+            }
+        }
+    }
+}
+
+/** An entry point, not a report: saved readings go stale, so Home only invites a fresh check. */
+@Composable
+private fun FindWeakSpotsCard(onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Card(
+        onClick = onClick,
+        shape = WifiWeakspotShapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = scheme.tertiaryContainer, contentColor = scheme.onTertiaryContainer)
+    ) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ShapeIcon(Icons.Rounded.TravelExplore, MaterialShapes.SoftBurst, scheme.tertiary, scheme.onTertiary, size = 40.dp)
+            Text(strings.analyze.findWeakSpotsAction, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, null)
+        }
+    }
+}
+
+private class RouterGauge(val icon: androidx.compose.ui.graphics.vector.ImageVector, val colors: com.github.kusl.wifiweakspot.core.designsystem.SignalColors)

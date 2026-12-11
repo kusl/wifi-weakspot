@@ -1,0 +1,56 @@
+package com.github.kusl.wifiweakspot.feature.overview
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.github.kusl.wifiweakspot.core.database.dao.WifiWeakspotDao
+import com.github.kusl.wifiweakspot.core.database.entities.SpeedTestResultEntity
+import com.github.kusl.wifiweakspot.core.domain.NetworkStatusRepository
+import com.github.kusl.wifiweakspot.core.model.NetworkStatus
+import com.github.kusl.wifiweakspot.core.lan.lanNetworkKey
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class OverviewViewModel(
+    networkStatusRepository: NetworkStatusRepository,
+    dao: WifiWeakspotDao,
+    wifiScanner: com.github.kusl.wifiweakspot.core.wifi.WifiScanner
+) : ViewModel() {
+
+    /** Latest networks Android already knows about; Home never triggers a scan itself. */
+    val nearby: StateFlow<List<com.github.kusl.wifiweakspot.core.wifi.WifiNetwork>> = wifiScanner.scanResults
+
+    val networkStatus: StateFlow<NetworkStatus> = networkStatusRepository.getCurrentNetworkStatus(refreshIntervalMs = 2_000)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = NetworkStatus.Disconnected
+        )
+
+    val latestSpeedTest: StateFlow<SpeedTestResultEntity?> = networkStatus
+        .map(::lanNetworkKey)
+        .distinctUntilChanged()
+        .flatMapLatest { key -> if (key == null) flowOf(null) else dao.getLatestRouterTest(key) }
+        .catch { emit(null) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    /** Devices from the most recent device scan, so the tile can say "15 devices". */
+    val knownDevices: StateFlow<Int?> = networkStatus
+        .map(::lanNetworkKey)
+        .distinctUntilChanged()
+        .flatMapLatest { key -> if (key == null) flowOf(null) else dao.countLatestLanDevices(key) }
+        .catch { emit(null) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    /** Saved router tests, so the History tile says what it holds. */
+    val savedTests: StateFlow<Int> = dao.countSpeedTests()
+        .catch { emit(0) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+}

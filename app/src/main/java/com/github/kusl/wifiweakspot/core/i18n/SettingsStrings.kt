@@ -1,0 +1,168 @@
+package com.github.kusl.wifiweakspot.core.i18n
+
+/** Settings, About, the color picker, and the first-run onboarding screen. */
+interface SettingsStrings {
+    val networkPreview: String
+    // Local backup of surveys and room readings.
+    val sectionBackup: String
+    val backupScope: String
+    val exportBackup: String
+    val restoreBackup: String
+    val restoreBackupExplanation: String
+    val backupSaved: String
+    val backupRestored: String
+    val backupAlreadyRestored: String
+    val backupExportFailed: String
+    val backupRestoreFailed: String
+
+    // Settings screen
+
+    /** Section header above the "Faster scans" row. Short. */
+    val sectionScanning: String
+
+    /** "Faster scans" subtitle when Android still throttles scans (its default limit). */
+    val fasterScansThrottled: String
+
+    /** Section header for theme, colors, and signal display. Short. */
+    val sectionAppearance: String
+
+    /** Theme choice following the system light/dark setting. Segmented button: keep very short. */
+    val themeAuto: String
+
+    /** Light theme choice. Segmented button: keep very short. */
+    val themeLight: String
+
+    /** Dark theme choice. Segmented button: keep very short. */
+    val themeDark: String
+
+    /** Heading for the four visual color-style choices below the seed-color picker. */
+    val colorStyle: String
+    val styleExpressive: String
+    val styleVibrant: String
+    val styleTonal: String
+    /** Color, Material, Finish: keep the engine variant's acronym. */
+    val styleCmf: String
+
+    /** Title above the buttons choosing how signal strength is shown (percent, dBm, ...). */
+    val showSignalAs: String
+
+    /** Section header for motion and haptics settings. Short. */
+    val sectionComfort: String
+
+    /** Switch row title. */
+    val reduceMotionTitle: String
+
+    /** Subtitle under "Haptic feedback". */
+    val hapticsSubtitle: String
+
+    /** Section header for app info. Short. */
+    val sectionAbout: String
+
+    /** Row title opening the About screen. [appName] is the brand, never translated. */
+    fun aboutApp(appName: String): String
+
+    /** App version label, e.g. "Version 1.0.0". [version] is the version number. */
+    fun version(version: String): String
+
+    /** Row title: replay the first-run onboarding. */
+    val replayIntroTitle: String
+
+    // Color picker (names are read by screen readers on each swatch)
+
+    /** Swatch that uses colors taken from the user's wallpaper (screen reader label). */
+    val wallpaperColors: String
+    val colorIndigo: String
+    val colorOrange: String
+    val colorAmber: String
+    val colorGreen: String
+    val colorTeal: String
+    val colorCyan: String
+    val colorBlue: String
+    val colorPurple: String
+    val colorPink: String
+
+    // About screen
+
+    /** Tagline under the app name on the About screen. */
+    val tagline: String
+
+    /** Card subtitle under "GitHub" linking to the source code. Max two short lines. */
+    val openSourceLicense: String
+
+    /** Card title: email the author. Short. */
+    val feedbackTitle: String
+
+    /** Card subtitle under "Feedback". Max two short lines. */
+    val feedbackBody: String
+
+
+    /** Privacy reassurance line on the About screen. */
+    val privacySummary: String
+
+    /** Text button opening the privacy policy. */
+    val privacyPolicy: String
+
+    // Onboarding
+
+    /** Text button skipping the permission request for now. */
+    val notNow: String
+
+    /** Primary button when the permission is already granted. */
+    val getStarted: String
+
+    /**
+     * Large headline on the welcome page. Contains a line break (\n) and a non-breaking hyphen in
+     * "Wi‑Fi"; place the break where it balances the two lines in your language.
+     */
+    val welcomeHeadline: String
+
+    /** Body text under the welcome headline. */
+    val welcomeBody: String
+
+    /** Feature row title: survey signal room by room. */
+    val featureRoomsTitle: String
+    val featureRoomsBody: String
+
+    /** Feature row title: test router latency. */
+    val featureRouterTitle: String
+    val featureRouterBody: String
+
+    /** Feature row title: list nearby networks and channels. */
+    val featureNearbyTitle: String
+    val featureNearbyBody: String
+
+    // Settings → Log: the local log people can copy into a bug report.
+
+    /** Row title and screen title for the app's local log. Short. */
+    val logTitle: String
+    /** Subtitle under the Log row in Settings. */
+    val logSubtitle: String
+    /** Explanation at the top of the log screen: what is logged and that nothing leaves the phone. */
+    val logExplanation: String
+    /** Button: copy the log to the clipboard. */
+    val logCopy: String
+    /** Button: share the log as a text file. */
+    val logShare: String
+    /** Button: delete the log. */
+    val logClear: String
+    /** Confirmation after copying. */
+    val logCopied: String
+    /** Error when the share sheet could not be opened. */
+    val logShareFailed: String
+    /** Shown when the log has no lines yet. */
+    val logEmpty: String
+    /** Filter chip: show every line. */
+    val logFilterAll: String
+    /** Filter chip: information and above. */
+    val logFilterInfo: String
+    /** Filter chip: warnings and errors only. */
+    val logFilterWarnings: String
+    /** Filter chip: errors only. */
+    val logFilterErrors: String
+    /** "Showing 120 of 2,000 lines". */
+    fun logCount(shown: Int, total: Int): String
+    /** Row title: open the issue tracker to report a problem. */
+    val reportProblem: String
+    /** Credit line on About for the app this one is based on. [author] is a name, never translated. */
+    fun basedOn(author: String): String
+}

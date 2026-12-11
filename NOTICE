@@ -1,0 +1,11 @@
+WiFi Weakspot (com.github.kusl.wifiweakspot)
+https://github.com/kusl/wifi-weakspot
+
+This product is a modified version of WiFi Weakspot by Bernardo Ferrari,
+https://github.com/bernaferrari/wifi-weakspot, licensed under the Apache License, Version 2.0.
+
+Changes in this version (December 2026): new application ID and package name; a single Android
+module in place of the multiplatform and web demo modules; Android's SQLite in place of Room;
+plain constructor wiring in place of Koin; AndroidX Compose in place of Compose Multiplatform;
+local logging with an in-app log viewer; new build, CI and release signing; Google Play, Fastlane,
+store listing and screenshot tooling removed.
