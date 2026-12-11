@@ -195,4 +195,68 @@ Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1782577 bytes, ~4
 real	0m1.727s
 user	0m0.741s
 sys	0m1.004s
+kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh; cat scratch.sh; time bash scratch.sh 
+Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1782577 bytes, ~445644 tokens
+  git-tracked files in tree: 361
+  exported text files: 327, content files (tree only): 0, path only: 26
+  largest exported:
+       42945  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/AnalyzeScreen.kt
+       35865  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/ChannelGraph.kt
+       32986  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyScreen.kt
+       28000  app/src/main/java/com/github/kusl/wifiweakspot/feature/history/HistoryScreen.kt
+       23902  app/src/main/java/com/github/kusl/wifiweakspot/feature/linktest/LinkTestScreen.kt
+       22790  app/src/main/java/com/github/kusl/wifiweakspot/feature/walk/WalkScreen.kt
+       22020  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyViewModel.kt
+       21451  app/src/main/java/com/github/kusl/wifiweakspot/core/database/SqliteWifiWeakspotDao.kt
+       20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
+       19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
+
+real	0m1.701s
+user	0m0.688s
+sys	0m1.051s
+cd ~/src/kotlin/wifi-weakspot
+SUM=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
+./gradlew wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=$SUM \
+  && ./gradlew wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=$SUM
+Calculating task graph as no cached configuration is available for tasks: wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
+
+BUILD SUCCESSFUL in 1s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
+
+BUILD SUCCESSFUL in 28s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+real    0m30.661s
+user    0m4.227s
+sys     0m0.953s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ 
+
+
+
+
+
+
+
+
+
+
+
+
