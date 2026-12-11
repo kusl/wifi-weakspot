@@ -70,11 +70,34 @@ kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time g
 real    0m0.016s
 user    0m0.002s
 sys     0m0.002s
-kushal@fedora:~/src/kotlin/wifi-weakspot$ 
+kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh; time ./gradlew testDebugUnitTest assembleRelease
+Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1782268 bytes, ~445567 tokens
+  git-tracked files in tree: 359
+  exported text files: 326, content files (tree only): 0, path only: 26
+  largest exported:
+       42945  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/AnalyzeScreen.kt
+       35865  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/ChannelGraph.kt
+       32986  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyScreen.kt
+       28000  app/src/main/java/com/github/kusl/wifiweakspot/feature/history/HistoryScreen.kt
+       23902  app/src/main/java/com/github/kusl/wifiweakspot/feature/linktest/LinkTestScreen.kt
+       22790  app/src/main/java/com/github/kusl/wifiweakspot/feature/walk/WalkScreen.kt
+       22020  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyViewModel.kt
+       21451  app/src/main/java/com/github/kusl/wifiweakspot/core/database/SqliteWifiWeakspotDao.kt
+       20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
+       19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
 
+real	0m1.692s
+user	0m0.713s
+sys	0m1.005s
+Calculating task graph as configuration cache cannot be reused because file 'app/build.gradle.kts' has changed.
 
+BUILD SUCCESSFUL in 59s
+84 actionable tasks: 22 executed, 62 up-to-date
+Configuration cache entry stored.
 
-
-
+real    0m59.325s
+user    0m1.213s
+sys     0m0.181s
+kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh; time ./gradlew testDebugUnitTest assembleRelease
 
 
