@@ -6,7 +6,9 @@ import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import com.github.kusl.wifiweakspot.core.log.Logger
 
+private val log = Logger("Motion")
 
 @Composable
 fun rememberSystemMotionReduced(): Boolean {
@@ -18,8 +20,14 @@ fun rememberSystemMotionReduced(): Boolean {
             override fun onChange(selfChange: Boolean) { reduced = readScale() }
         }
         val uri = Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE)
-        if (uri != null) runCatching { resolver.registerContentObserver(uri, false, observer) }
-        onDispose { runCatching { resolver.unregisterContentObserver(observer) } }
+        if (uri != null) {
+            runCatching { resolver.registerContentObserver(uri, false, observer) }
+                .onFailure { log.w(it) { "Could not watch the animator duration scale" } }
+        }
+        onDispose {
+            runCatching { resolver.unregisterContentObserver(observer) }
+                .onFailure { log.w(it) { "Could not stop watching the animator duration scale" } }
+        }
     }
     return reduced
 }

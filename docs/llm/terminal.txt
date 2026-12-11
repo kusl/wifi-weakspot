@@ -65,12 +65,12 @@ Configuration cache entry reused.
 real    0m1.382s
 user    0m0.880s
 sys     0m0.125s
+kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time git apply ~/Downloads/fix-ci-warnings.patch
+
+real    0m0.016s
+user    0m0.002s
+sys     0m0.002s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ 
-
-
-
-
-
 
 
 

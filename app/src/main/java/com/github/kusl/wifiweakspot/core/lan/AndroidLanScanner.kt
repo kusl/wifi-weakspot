@@ -1,6 +1,7 @@
 package com.github.kusl.wifiweakspot.core.lan
 
 import com.github.kusl.wifiweakspot.core.log.Logger
+import com.github.kusl.wifiweakspot.core.util.closeQuietly
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -90,7 +91,7 @@ class AndroidLanScanner(
         log.i { "LAN scan cancelled" }
         isCancelled = true
         activeProcesses.forEach { it.destroy() }
-        activeSockets.forEach { runCatching { it.close() } }
+        activeSockets.forEach { it.closeQuietly() }
         _isScanning.value = false
     }
 
@@ -243,7 +244,7 @@ class AndroidLanScanner(
             currentCoroutineContext().ensureActive()
             true
         } catch (e: CancellationException) { throw e } catch (_: Exception) { false }
-        finally { activeSockets.remove(socket); runCatching { socket.close() } }
+        finally { activeSockets.remove(socket); socket.closeQuietly() }
     }
 
     private fun hostsOnLink(ip: String, prefixLength: Int): List<String> {

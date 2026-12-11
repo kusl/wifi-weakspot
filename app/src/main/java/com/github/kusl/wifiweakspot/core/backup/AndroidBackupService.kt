@@ -70,6 +70,7 @@ class AndroidBackupService(
         withContext(NonCancellable + Dispatchers.IO) {
             if (DocumentsContract.isDocumentUri(context, uri)) {
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+                    .onFailure { log.w(it) { "Could not delete the unfinished backup file" } }
             }
         }
     }
@@ -82,7 +83,7 @@ class AndroidBackupService(
                 file.lastModified() < cutoff &&
                     ((file.name.startsWith("backup-") && file.name.endsWith(".zip")) || file.name.startsWith("restore-"))
             }?.forEach { if (it.isDirectory) it.deleteRecursively() else it.delete() }
-        }
+        }.onFailure { log.w(it) { "Could not prune stale temporary backup files" } }
     }
 
     private inner class Export(private val file: File) : PreparedBackup {

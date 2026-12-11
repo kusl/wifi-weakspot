@@ -16,6 +16,10 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    env:
+      # The Gradle client JVM (gradlew, not the daemon) loads Gradle's native-platform library.
+      # JDK 24+ warns about that unless native access is enabled for it.
+      GRADLE_OPTS: --enable-native-access=ALL-UNNAMED
     steps:
       - uses: actions/checkout@v7
 

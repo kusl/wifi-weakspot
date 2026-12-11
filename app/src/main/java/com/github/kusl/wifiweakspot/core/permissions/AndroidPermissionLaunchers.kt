@@ -12,6 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.github.kusl.wifiweakspot.core.log.Logger
 import com.github.kusl.wifiweakspot.core.platform.FloorplanPick
 import com.github.kusl.wifiweakspot.core.platform.PermissionLaunchers
 import kotlinx.coroutines.Dispatchers
@@ -19,6 +20,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+
+private val log = Logger("Permissions")
 
 /**
  * Activity-result launchers that screens call through [PermissionLaunchers].
@@ -114,6 +117,7 @@ fun rememberAndroidPermissionLaunchers(): PermissionLaunchers {
             pickFloorplan = { target ->
                 floorplanTarget = target
                 runCatching { picker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    .onFailure { log.w(it) { "Could not open the photo picker" } }
             },
             floorplanPick = floorplanPick,
             consumeFloorplanPick = { floorplanPick.value = null }

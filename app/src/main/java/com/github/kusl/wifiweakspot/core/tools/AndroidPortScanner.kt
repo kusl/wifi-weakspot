@@ -1,6 +1,7 @@
 package com.github.kusl.wifiweakspot.core.tools
 
 import com.github.kusl.wifiweakspot.core.log.Logger
+import com.github.kusl.wifiweakspot.core.util.closeQuietly
 import com.github.kusl.wifiweakspot.core.model.tools.PortResult
 import com.github.kusl.wifiweakspot.core.model.tools.PortScanResult
 import com.github.kusl.wifiweakspot.core.model.tools.PortStatus
@@ -105,7 +106,7 @@ class AndroidPortScanner : PortScanner {
 
     override fun cancel() {
         isCancelled = true
-        activeSockets.forEach { socket -> runCatching { socket.close() } }
+        activeSockets.forEach { it.closeQuietly() }
     }
 
     internal fun getServiceName(port: Int): String {

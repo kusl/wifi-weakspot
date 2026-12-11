@@ -3,6 +3,7 @@ package com.github.kusl.wifiweakspot.core.lan
 import android.content.Context
 import android.net.wifi.WifiManager
 import android.os.SystemClock
+import com.github.kusl.wifiweakspot.core.log.Logger
 import java.net.DatagramPacket
 import java.net.InetAddress
 import java.net.InetSocketAddress
@@ -14,6 +15,7 @@ import java.net.SocketTimeoutException
  * thread. Android needs a multicast lock or the Wi-Fi chip drops multicast replies to save power.
  */
 class AndroidMdnsDiscovery(private val context: Context) {
+    private val log = Logger("Mdns")
 
     /**
      * Listens for at least [minMs], then until [keepListening] turns false (the address sweep
@@ -31,7 +33,10 @@ class AndroidMdnsDiscovery(private val context: Context) {
                 val (socket, shared) = openSocket()
                 socket.use {
                     val group = InetAddress.getByName(Mdns.Group)
-                    if (shared) runCatching { socket.joinGroup(group) }
+                    if (shared) {
+                        runCatching { socket.joinGroup(group) }
+                            .onFailure { e -> log.w(e) { "Could not join the mDNS multicast group" } }
+                    }
                     val query = Mdns.query(unicast = !shared)
                     val target = InetSocketAddress(group, Mdns.Port)
                     socket.soTimeout = 250
@@ -48,6 +53,7 @@ class AndroidMdnsDiscovery(private val context: Context) {
                         // Ask again over time: later rounds catch devices that were asleep for the first.
                         if (sent < askAt.size && elapsed >= askAt[sent]) {
                             runCatching { socket.send(DatagramPacket(query, query.size, target)) }
+                                .onFailure { e -> log.w(e) { "Could not send mDNS query ${sent + 1}" } }
                             sent++
                         }
                         try {
@@ -58,12 +64,15 @@ class AndroidMdnsDiscovery(private val context: Context) {
                         } catch (_: SocketTimeoutException) {
                         }
                     }
-                    if (shared) runCatching { socket.leaveGroup(group) }
+                    if (shared) {
+                        runCatching { socket.leaveGroup(group) }
+                            .onFailure { e -> log.d { "Could not leave the mDNS multicast group: $e" } }
+                    }
                 }
             } finally {
                 if (lock.isHeld) lock.release()
             }
-        }
+        }.onFailure { e -> log.w(e) { "mDNS discovery stopped early" } }
         return records.announcements()
     }
 
@@ -75,7 +84,7 @@ class AndroidMdnsDiscovery(private val context: Context) {
             socket.timeToLive = 255
             socket to true
         } catch (_: Exception) {
-            runCatching { socket.close() }
+            socket.close()
             MulticastSocket(0) to false
         }
     }

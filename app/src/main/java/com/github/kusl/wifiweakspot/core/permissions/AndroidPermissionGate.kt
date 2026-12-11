@@ -101,5 +101,6 @@ class AndroidPermissionGate(
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }
+            .onFailure { log.w(it) { "Could not open the app settings page" } }
     }
 }

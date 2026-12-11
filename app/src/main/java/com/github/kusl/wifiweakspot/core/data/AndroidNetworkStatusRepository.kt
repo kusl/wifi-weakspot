@@ -172,6 +172,7 @@ class AndroidNetworkStatusRepository(
         awaitClose {
             refresh.cancel()
             runCatching { connectivityManager.unregisterNetworkCallback(callback) }
+                .onFailure { log.w(it) { "Could not unregister the network callback" } }
             log.d { "Stopped watching Wi-Fi connections" }
         }
     }.conflate().shareIn(

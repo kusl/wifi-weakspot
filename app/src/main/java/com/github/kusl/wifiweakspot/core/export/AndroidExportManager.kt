@@ -3,6 +3,7 @@ package com.github.kusl.wifiweakspot.core.export
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
+import com.github.kusl.wifiweakspot.core.log.Logger
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -11,6 +12,8 @@ import kotlinx.coroutines.withContext
 private val UnsafeFileNameCharacters = Regex("[^A-Za-z0-9._-]")
 
 class AndroidExportManager(private val context: Context) : ExportManager {
+    private val log = Logger("Export")
+
     override suspend fun exportCsv(lines: List<String>, fileName: String, chooserTitle: String) {
         val file = withContext(Dispatchers.IO) {
             val safeName = fileName.replace(UnsafeFileNameCharacters, "_").trimStart('.').ifBlank { "export" }
@@ -19,7 +22,7 @@ class AndroidExportManager(private val context: Context) : ExportManager {
                 val cutoff = System.currentTimeMillis() - 24L * 60 * 60 * 1000
                 folder.listFiles { candidate -> candidate.name.endsWith(".csv") && candidate.lastModified() < cutoff }
                     ?.forEach { it.delete() }
-            }
+            }.onFailure { log.w(it) { "Could not prune old CSV exports" } }
             val output = File(folder, "$safeName.csv")
             try {
                 output.bufferedWriter().use { writer ->

@@ -65,6 +65,13 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            // AndroidX ships these prebuilt. Stripping needs the NDK, which CI doesn't install, so CI
+            // packaged them unstripped anyway and printed "Unable to strip". Keeping them as they are
+            // everywhere makes local and CI APKs match. Listed by name so a new native library still
+            // gets flagged instead of silently skipped.
+            keepDebugSymbols += setOf("**/libandroidx.graphics.path.so", "**/libdatastore_shared_counter.so")
+        }
     }
 
     // The dependency metadata block is encrypted for Google Play; nothing else can read it.
@@ -119,4 +126,15 @@ dependencies {
 // told otherwise. Point it at the same mirror so a rate-limited Central can't fail the tests.
 tasks.withType<Test>().configureEach {
     systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+
+    // These flags only affect the JVM that runs unit tests; the app itself runs on ART.
+    // From JDK 24 the JVM warns when Robolectric loads its native runtime (System.load) and when
+    // DataStore's bundled protobuf uses sun.misc.Unsafe. Both are expected here, so allow them
+    // explicitly. Older JDKs don't know --sun-misc-unsafe-memory-access, hence the version check.
+    if (javaLauncher.get().metadata.languageVersion.canCompileOrRun(24)) {
+        jvmArgs("--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow")
+    }
+    // MockK's inline mocking appends to the boot class path, after which class data sharing only
+    // covers JDK classes and the JVM prints a warning about it. Turn sharing off for tests instead.
+    jvmArgs("-Xshare:off")
 }

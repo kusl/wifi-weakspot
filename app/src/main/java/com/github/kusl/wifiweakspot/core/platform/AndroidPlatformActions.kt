@@ -24,7 +24,11 @@ class AndroidPlatformActions(private val context: Context) : PlatformActions {
         val intent = Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).apply { if (data != null) setData(data) }
         // Some phones hide a settings page; fall back to the main Settings screen.
         runCatching { context.startActivity(intent) }
-            .onFailure { runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+            .onFailure { error ->
+                log.w(error) { "Could not open $action; falling back to Settings" }
+                runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    .onFailure { log.e(it) { "Could not open Settings either" } }
+            }
     }
 
     override fun openWifiSettings() = open(Settings.ACTION_WIFI_SETTINGS)
@@ -36,6 +40,7 @@ class AndroidPlatformActions(private val context: Context) : PlatformActions {
     override fun share(text: String, title: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         runCatching { context.startActivity(Intent.createChooser(send, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            .onFailure { log.w(it) { "Could not open the share sheet" } }
     }
 
     override suspend fun shareImage(image: ImageBitmap, title: String): Boolean {
@@ -47,7 +52,7 @@ class AndroidPlatformActions(private val context: Context) : PlatformActions {
                     val cutoff = System.currentTimeMillis() - 24L * 60 * 60 * 1000
                     folder.listFiles { file -> file.name.startsWith("map-") && file.name.endsWith(".png") && file.lastModified() < cutoff }
                         ?.forEach { it.delete() }
-                }
+                }.onFailure { log.w(it) { "Could not prune old shared map images" } }
                 output = File.createTempFile("map-", ".png", folder)
                 output.outputStream().use { stream ->
                     check(image.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream))
@@ -126,6 +131,7 @@ class AndroidPlatformActions(private val context: Context) : PlatformActions {
 
     override fun openUrl(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            .onFailure { log.w(it) { "No app could open ${url.toUri().host ?: "the link"}" } }
     }
 
     override fun deleteOwnedFile(path: String) {
@@ -133,6 +139,6 @@ class AndroidPlatformActions(private val context: Context) : PlatformActions {
             val owned = File(context.filesDir, "survey_floorplans").canonicalFile
             val file = File(path).canonicalFile
             if (file.parentFile == owned) file.delete()
-        }
+        }.onFailure { log.w(it) { "Could not delete $path" } }
     }
 }
