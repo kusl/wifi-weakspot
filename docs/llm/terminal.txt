@@ -14,9 +14,9 @@ Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1784529 bytes, ~4
        20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
        19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
 
-real	0m1.607s
-user	0m0.705s
-sys	0m0.942s
+real	0m1.812s
+user	0m0.711s
+sys	0m1.076s
 git diff gradle/wrapper/gradle-wrapper.properties
 sha256sum gradle/wrapper/gradle-wrapper.jar
 # should be 621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8
@@ -39,16 +39,23 @@ Daemon JVM:    Compatible with Java 25, any vendor, nativeImageCapable=false (fr
 OS:            Linux 7.3.8-300.fc45.x86_64 amd64
 
 Reusing configuration cache.
-w: Detected multiple Kotlin daemon sessions at 
 
-BUILD SUCCESSFUL in 1m 20s
+BUILD SUCCESSFUL in 1m 7s
 84 actionable tasks: 84 executed
 Configuration cache entry reused.
 
-real    1m20.493s
-user    0m1.863s
-sys     0m0.221s
+real    1m8.887s
+user    0m2.098s
+sys     0m0.321s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ 
+
+
+
+
+
+
+
+
 
 
 
