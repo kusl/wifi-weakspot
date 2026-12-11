@@ -1,5 +1,5 @@
-cd ~/src/kotlin/wifi-weakspot
-SUM=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
-./gradlew wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=$SUM \
-  && ./gradlew wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=$SUM
-  
+git diff gradle/wrapper/gradle-wrapper.properties
+sha256sum gradle/wrapper/gradle-wrapper.jar
+# should be 621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8
+./gradlew --version   # should say 9.9.4
+./gradlew testDebugUnitTest assembleRelease
