@@ -1,4 +1,4 @@
-# wifi-weakspot export 2026-12-11T15:19:46Z
+# wifi-weakspot export 2026-12-11T15:21:51Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -1054,7 +1054,9 @@ Releases: <https://github.com/kusl/wifi-weakspot/releases>. Each has one APK,
 2. Pin the signing certificate. Every release's notes show its SHA-256 fingerprint; compare it with
    what Obtainium or Android shows before the first install. Every later release must match.
 
-Signing certificate SHA-256: `TODO: copy from the first release's notes`
+Signing certificate SHA-256: 
+B9:C8:53:B3:A0:F4:23:0D:02:B8:FB:32:89:D5:8A:89:13:8E:C8:DA:58:CF:8D:03:25:41:43:70:68:AB:99:89
+(b9c853b3a0f4230d02b8fb3289d58a89138ec8da58cf8d032541437068ab9989)
 
 ## Build
 
