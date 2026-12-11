@@ -1,4 +1,4 @@
-# wifi-weakspot export 2026-12-11T15:15:39Z
+# wifi-weakspot export 2026-12-11T15:17:05Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -36340,7 +36340,7 @@ git diff gradle/wrapper/gradle-wrapper.properties
 sha256sum gradle/wrapper/gradle-wrapper.jar
 # should be 621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8
 ./gradlew --version   # should say 9.9.4
-./gradlew testDebugUnitTest assembleRelease
+./gradlew testDebugUnitTest assembleRelease --rerun-tasks
 
 ==> settings.gradle.kts <==
 // Maven Central rate-limits busy CI IP ranges (HTTP 429), and GitHub's runners share those IPs.
