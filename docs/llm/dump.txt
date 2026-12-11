@@ -1,4 +1,4 @@
-# wifi-weakspot export 2026-12-11T15:00:32Z
+# wifi-weakspot export 2026-12-11T15:06:04Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -453,6 +453,7 @@ docs/
       1.md
       2.md
       3.md
+      4.md
     dump.txt
     terminal.txt
   localization.md
@@ -466,6 +467,7 @@ gradle/
     gradle-wrapper.properties
 gradlew
 gradlew.bat
+scratch.sh
 settings.gradle.kts
 
 ## Path only
@@ -36315,6 +36317,13 @@ exit /b %EXIT_CODE%
 if "%OS%"=="Windows_NT" endlocal
 
 :omega
+
+==> scratch.sh <==
+cd ~/src/kotlin/wifi-weakspot
+SUM=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
+./gradlew wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=$SUM \
+  && ./gradlew wrapper --gradle-version=9.9.4 --gradle-distribution-sha256-sum=$SUM
+  
 
 ==> settings.gradle.kts <==
 // Maven Central rate-limits busy CI IP ranges (HTTP 429), and GitHub's runners share those IPs.
