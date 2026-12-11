@@ -1,4 +1,4 @@
-# wifi-weakspot export 2026-12-11T14:11:35Z
+# wifi-weakspot export 2026-12-11T14:15:33Z
 # Full text of source, config and README. Content files: file tree only. Binary files: path only.
 
 ## File Tree (git-tracked)
@@ -448,6 +448,7 @@ docs/
   llm/
     claude/
       1.md
+      2.md
     dump.txt
     terminal.txt
   localization.md
