@@ -1,69 +1,5 @@
-kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh 
-Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1777014 bytes, ~444253 tokens
-  git-tracked files in tree: 355
-  exported text files: 324, content files (tree only): 0, path only: 26
-  largest exported:
-       42945  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/AnalyzeScreen.kt
-       35865  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/ChannelGraph.kt
-       32986  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyScreen.kt
-       28000  app/src/main/java/com/github/kusl/wifiweakspot/feature/history/HistoryScreen.kt
-       23902  app/src/main/java/com/github/kusl/wifiweakspot/feature/linktest/LinkTestScreen.kt
-       22790  app/src/main/java/com/github/kusl/wifiweakspot/feature/walk/WalkScreen.kt
-       22020  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyViewModel.kt
-       21451  app/src/main/java/com/github/kusl/wifiweakspot/core/database/SqliteWifiWeakspotDao.kt
-       20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
-       19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
-
-real	0m1.767s
-user	0m0.754s
-sys	0m1.015s
-kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh; time ./gradlew
-Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1777025 bytes, ~444256 tokens
-  git-tracked files in tree: 356
-  exported text files: 324, content files (tree only): 0, path only: 26
-  largest exported:
-       42945  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/AnalyzeScreen.kt
-       35865  app/src/main/java/com/github/kusl/wifiweakspot/feature/analyze/ChannelGraph.kt
-       32986  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyScreen.kt
-       28000  app/src/main/java/com/github/kusl/wifiweakspot/feature/history/HistoryScreen.kt
-       23902  app/src/main/java/com/github/kusl/wifiweakspot/feature/linktest/LinkTestScreen.kt
-       22790  app/src/main/java/com/github/kusl/wifiweakspot/feature/walk/WalkScreen.kt
-       22020  app/src/main/java/com/github/kusl/wifiweakspot/feature/survey/SurveyViewModel.kt
-       21451  app/src/main/java/com/github/kusl/wifiweakspot/core/database/SqliteWifiWeakspotDao.kt
-       20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
-       19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
-
-real	0m1.616s
-user	0m0.748s
-sys	0m0.929s
-Starting a Gradle Daemon (subsequent builds will be faster)
-Calculating task graph as no cached configuration is available for tasks: 
-
-> Task :help
-
-Welcome to Gradle 9.9.3.
-
-To run a build, run gradlew <task> ...
-
-To see a list of available tasks, run gradlew tasks
-
-To see more detail about a task, run gradlew help --task <task>
-
-To see a list of command-line options, run gradlew --help
-
-For more detail on using Gradle, see https://docs.gradle.org/9.9.3/userguide/command_line_interface.html
-
-For troubleshooting, visit https://help.gradle.org
-
-BUILD SUCCESSFUL in 13s
-1 actionable task: 1 executed
-Configuration cache entry stored.
-
-real    0m13.649s
-user    0m1.279s
-sys	0m0.230s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ cd ~/src/kotlin/wifi-weakspot/; time bash export.sh; time ./gradlew testDebugUnitTest assembleRelease
-Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1777025 bytes, ~444256 tokens
+Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1777031 bytes, ~444257 tokens
   git-tracked files in tree: 356
   exported text files: 324, content files (tree only): 0, path only: 26
   largest exported:
@@ -78,81 +14,30 @@ Wrote /home/kushal/src/kotlin/wifi-weakspot/docs/llm/dump.txt: 1777025 bytes, ~4
        20567  app/src/main/java/com/github/kusl/wifiweakspot/feature/setup/ScanSetupScreen.kt
        19837  app/src/main/java/com/github/kusl/wifiweakspot/feature/overview/OverviewScreen.kt
 
-real	0m1.623s
-user	0m0.725s
-sys	0m0.940s
-Calculating task graph as no cached configuration is available for tasks: testDebugUnitTest assembleRelease
-Checking the license for package Android SDK Platform 37.2 in /home/kushal/.android/sdk/licenses
-License for package Android SDK Platform 37.2 accepted.
-Preparing "Install Android SDK Platform 37.2 (revision 2)".
-"Install Android SDK Platform 37.2 (revision 2)" ready.
-Installing Android SDK Platform 37.2 in /home/kushal/.android/sdk/platforms/android-37.2
-"Install Android SDK Platform 37.2 (revision 2)" complete.
-"Install Android SDK Platform 37.2 (revision 2)" finished.
-[=========                              ] 25%                                   
-> Task :app:stripReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+real	0m1.641s
+user	0m0.723s
+sys	0m0.968s
+Starting a Gradle Daemon, 1 busy Daemon could not be reused, use --status for details
+Reusing configuration cache.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.robolectric.nativeruntime.DefaultNativeRuntimeLoader in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
-> Task :app:compileDebugKotlin
-e: file:///home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:104:55 Unresolved reference 'total줄'.
-e: file:///home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:104:65 Unresolved reference 'shown줄'.
-e: file:///home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:105:46 Unresolved reference 'author의'.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by androidx.datastore.preferences.protobuf.UnsafeUtil (file:/home/kushal/.gradle/caches/modules-2/files-2.1/androidx.datastore/datastore-preferences-external-protobuf/1.3.0/cefa47d9ef6f877ed6805edd0f6aac8a7df3380e/datastore-preferences-external-protobuf-1.3.0.jar)
+WARNING: Please consider reporting this to the maintainers of class androidx.datastore.preferences.protobuf.UnsafeUtil
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
 
-> Task :app:compileReleaseKotlin FAILED
-e: file:///home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:104:55 Unresolved reference 'total줄'.
-e: file:///home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:104:65 Unresolved reference 'shown줄'.
-e: file:///home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:105:46 Unresolved reference 'author의'.
+BUILD SUCCESSFUL in 58s
+84 actionable tasks: 12 executed, 72 up-to-date
+Configuration cache entry reused.
 
-> Task :app:compileDebugKotlin FAILED
-
-[Incubating] Problems report is available at: file:///home/kushal/src/kotlin/wifi-weakspot/build/reports/problems/problems-report.html
-
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'total줄'.
-         Location: /home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:104
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-2: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'total줄'.
-         Location: /home/kushal/src/kotlin/wifi-weakspot/app/src/main/java/com/github/kusl/wifiweakspot/core/i18n/ko/KoSettingsStrings.kt:104
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 48s
-57 actionable tasks: 57 executed
-Configuration cache entry stored.
-
-real    0m48.209s
-user    0m1.825s
-sys     0m0.317s
+real    0m58.824s
+user    0m1.499s
+sys     0m0.240s
 kushal@fedora:~/src/kotlin/wifi-weakspot$ 
-
-
 
 
 
