@@ -113,7 +113,7 @@ platform 37.2. Gradle and AGP download everything else.
 ./gradlew assembleRelease     # signed with the debug key unless KEYSTORE_FILE is set
 ```
 
-The stack: Gradle 9.9.3, AGP 9.5.3 with its built-in Kotlin, Kotlin 2.5.0, Compose BOM 2026.12.00
+The stack: Gradle 9.9.4, AGP 9.5.3 with its built-in Kotlin, Kotlin 2.5.0, Compose BOM 2026.12.00
 (Compose 1.13, Material 3 1.5), Navigation 3, `compileSdk` 37.2, `targetSdk` 37, `minSdk` 26
 (Android 8.0). One `app` module. No kapt, no KSP, no Room, no dependency injection framework, no AGP
 opt-out flags, no legacy variant API, so nothing here depends on what AGP 10 removes. R8 shrinks code
